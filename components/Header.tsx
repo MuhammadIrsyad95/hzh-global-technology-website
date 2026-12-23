@@ -25,7 +25,7 @@ export function Header() {
               <a
                 key={item.href}
                 href={item.href}
-                className="py-2 text-sm font-medium text-muted transition-colors hover:text-navy-800"
+                className="nav-link text-sm font-medium text-muted transition-colors hover:text-navy-800"
               >
                 {item.label}
               </a>

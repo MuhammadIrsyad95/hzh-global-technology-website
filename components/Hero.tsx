@@ -18,42 +18,43 @@ export function Hero() {
       <div aria-hidden className={styles.texture} />
       <div aria-hidden className={styles.horizon} />
 
-      <div className="wrap grid gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-10 lg:py-9 xl:gap-12">
+      <div className="wrap grid gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-10 lg:py-8 xl:gap-12">
         <div className="relative z-10">
-          <p className={`${styles.lift} flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.1em] text-navy-300 sm:text-xs sm:tracking-[0.18em] lg:tracking-[0.1em] xl:tracking-[0.18em]`}>
+          <p className={`${styles.lift} flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.08em] text-[#a9ceff] sm:text-xs sm:tracking-[0.16em] lg:tracking-[0.1em] xl:tracking-[0.16em]`}>
             <span aria-hidden className="hidden h-px w-10 bg-[#7db8ff]/60 sm:block lg:hidden xl:block" />
-            <span>
-              Software Engineering <span aria-hidden className="mx-1.5 text-navy-500">|</span> Microsoft .NET
-            </span>
+            Microsoft .NET Software Engineering
           </p>
           <h1
             id="hero-title"
-            className={`${styles.lift} mt-6 text-[length:clamp(2.4rem,11.5vw,3.25rem)] leading-[1.04] tracking-[-0.045em] sm:text-[4rem] lg:text-5xl xl:text-[4.1rem]`}
+            className={`${styles.lift} mt-5 text-[length:clamp(2.25rem,10.5vw,3.25rem)] leading-[1.06] tracking-[-0.045em] sm:text-[4rem] lg:text-[length:min(2.6rem,6.2svh)] xl:text-[length:min(3.5rem,7.2svh)]`}
             style={delay(0.08)}
           >
             <span className="block font-extralight text-navy-100">Engineering</span>{" "}
-            <span className="block font-extralight text-navy-100">Reliable</span>{" "}
-            <span className={`${styles.accent} block pb-1 font-semibold`}>.NET&nbsp;Solutions.</span>
+            <span className="block font-extralight text-navy-100">Powerful Software</span>{" "}
+            <span className="block pb-1 text-[1.22em] font-semibold leading-[1.1]">
+              with <span className={styles.accent}>.NET.</span>
+            </span>
           </h1>
-          <p className={`${styles.lift} mt-6 max-w-md text-base leading-relaxed text-navy-100 sm:text-lg`} style={delay(0.16)}>
-            Specialized in C#, ASP.NET Core, backend engineering and enterprise application development.
+          <p className={`${styles.lift} mt-5 max-w-md text-base leading-relaxed text-navy-100 sm:text-lg lg:text-base xl:text-lg`} style={delay(0.16)}>
+            We build, modernize, and maintain reliable enterprise applications using C#, ASP.NET Core, and Microsoft
+            technologies.
           </p>
-          <div className={`${styles.lift} mt-8 flex flex-col gap-3 sm:flex-row`} style={delay(0.24)}>
+          <div className={`${styles.lift} mt-7 flex flex-col gap-3 sm:flex-row`} style={delay(0.24)}>
             <a href={mailto} className="btn btn-light whitespace-nowrap lg:px-5 xl:px-7">
               Discuss a Project <ArrowRight aria-hidden className="size-4" />
             </a>
-            <a href="#work" className="btn btn-ghost whitespace-nowrap lg:px-5 xl:px-7">
-              Explore Our Work
+            <a href="#services" className="btn btn-ghost whitespace-nowrap lg:px-5 xl:px-7">
+              Explore Services
             </a>
           </div>
           <ul
             aria-label="Core technologies"
-            className={`${styles.lift} mt-7 flex flex-wrap items-center gap-y-1 text-xs font-medium tracking-[0.04em] sm:text-[13px] text-navy-300`}
+            className={`${styles.lift} mt-6 flex max-w-md flex-wrap items-center gap-y-1 border-t border-white/15 pt-4 text-[13px] font-semibold text-white sm:text-base`}
             style={delay(0.32)}
           >
             {stack.map((name, i) => (
               <li key={name} className="whitespace-nowrap">
-                {i > 0 && <span aria-hidden className="mx-2 text-[#7db8ff]/70 sm:mx-2.5">·</span>}
+                {i > 0 && <span aria-hidden className="mx-2 text-[#7db8ff] sm:mx-3">·</span>}
                 {name}
               </li>
             ))}

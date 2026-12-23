@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 const facts = [
   ["Experience", "Enterprise software"],
   ["Collaboration", "International, remote"],
-  ["Focus", ".NET and databases"],
+  ["Focus", "Microsoft .NET and SQL Server"],
 ];
 
 export function About() {
@@ -21,14 +21,14 @@ export function About() {
           className="drift object-cover"
         />
       </div>
-      <div className="flex flex-col justify-center px-5 py-20 sm:px-12 lg:px-20">
+      <div data-reveal className="flex flex-col justify-center px-5 py-20 sm:px-12 lg:px-20">
         <p className="kicker text-navy-300">About HZH</p>
         <h2 id="about-title" className="h2 mt-5">
           Hands-on engineering, from Jakarta.
         </h2>
         <p className="mt-7 max-w-lg text-lg leading-relaxed text-navy-100">
-          HZH Global Technology is the independent practice of {site.founder}, a software engineer who works directly
-          with your team, part-time and async-first.
+          HZH Global Technology is the independent practice of {site.founder}, a software engineer focused on Microsoft
+          .NET who works directly with your team, part-time and async-first.
         </p>
         <dl className="mt-12 grid gap-6 border-t border-white/20 pt-8 sm:grid-cols-3">
           {facts.map(([term, detail]) => (

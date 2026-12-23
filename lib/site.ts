@@ -7,9 +7,9 @@ export const site = {
   // Taken from the public portfolio. Change here to update every link on the site.
   email: "irsyadmuhammad339@gmail.com",
   linkedin: "https://www.linkedin.com/in/muhammad-irsyad-204821173/",
-  title: "HZH Global Technology | .NET Engineering & Application Maintenance",
+  title: "HZH Global Technology | Microsoft .NET Software Engineering",
   description:
-    "Independent software engineering support for businesses. Specializing in .NET application maintenance, backend engineering, API development, and database optimization.",
+    "Microsoft .NET software engineering with C#, ASP.NET Core and SQL Server: enterprise applications, APIs, legacy .NET modernization and maintenance.",
 };
 
 export const siteUrl =
