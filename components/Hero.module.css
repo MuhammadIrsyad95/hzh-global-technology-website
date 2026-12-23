@@ -1,0 +1,134 @@
+/* Scoped to the homepage hero. Only transform and opacity are animated. */
+
+.hero {
+  isolation: isolate;
+  background:
+    radial-gradient(80% 70% at 78% 38%, rgb(32 74 128 / 0.42), transparent 70%),
+    linear-gradient(180deg, #000d20 0%, #001230 70%, #001636 100%);
+}
+
+/* Fine vertical texture, fading out towards the edges. */
+.texture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(90deg, rgb(163 181 205 / 0.07) 0 1px, transparent 1px 9px);
+  mask-image: radial-gradient(75% 65% at 65% 55%, #000, transparent);
+}
+
+/* A thin lit horizon along the base of the section. */
+.horizon {
+  position: absolute;
+  z-index: -1;
+  left: -25%;
+  right: -25%;
+  top: calc(100% - 7rem);
+  height: 40rem;
+  border-radius: 50%;
+  border-top: 1px solid rgb(150 190 240 / 0.45);
+  box-shadow:
+    0 -18px 60px -12px rgb(70 125 200 / 0.35),
+    inset 0 24px 60px -30px rgb(90 145 220 / 0.45);
+}
+
+/*
+ * The photograph dissolves into the navy background instead of sitting in a frame.
+ * Below the desktop breakpoint it runs edge to edge, so only top and bottom fade.
+ */
+.blend {
+  mask-image: linear-gradient(180deg, transparent 0, #000 15%, #000 79%, rgb(0 0 0 / 0.5) 90%, transparent 100%);
+}
+
+/* Cools the slate wall towards the site navy, away from the sign and screens. */
+.tint {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(0 19 50 / 0.85), rgb(0 22 56 / 0.35) 38%, transparent 56%),
+    linear-gradient(180deg, rgb(0 16 42 / 0.55), transparent 24%, transparent 76%, rgb(0 20 52 / 0.6));
+  pointer-events: none;
+}
+
+/*
+ * Desktop: the whole 16:9 picture, uncropped, flush with the right edge of the section.
+ * Its blank left wall passes behind the headline. The width is capped by the section
+ * height, and the picture is centred vertically.
+ */
+@media (min-width: 64rem) {
+  .scene {
+    --stage: max(36rem, 100svh - 4.5rem);
+    --width: min(82vw, (var(--stage) - 11rem) * 2.25);
+    position: absolute;
+    right: 0;
+    top: max(0px, (var(--stage) - var(--width) * 0.5625) / 2);
+    width: var(--width);
+    aspect-ratio: 16 / 9;
+  }
+  /* Two masks intersected: left fade and top/bottom fade. Fully opaque before the sign starts. */
+  .blend {
+    mask-image:
+      linear-gradient(90deg, transparent 3%, rgb(0 0 0 / 0.3) 22%, rgb(0 0 0 / 0.8) 37%, #000 49%),
+      linear-gradient(180deg, transparent 0, #000 16%, #000 77%, rgb(0 0 0 / 0.55) 89%, transparent 100%);
+    mask-composite: intersect;
+  }
+}
+
+.sweep {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(190 215 255 / 0.14) 50%, transparent 65%);
+  pointer-events: none;
+}
+
+/* Second headline line: white into cool blue-gray. */
+.accent {
+  background: linear-gradient(92deg, #fff 35%, #a9c4e8);
+  background-clip: text;
+  color: transparent;
+}
+
+@media (forced-colors: active) {
+  .accent {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Text and image move but never start invisible, so they paint immediately. */
+  .lift {
+    animation: lift 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--delay, 0s);
+  }
+  .image {
+    animation: settle 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .sweep {
+    animation: sweep 2.4s ease-in-out 0.9s 1 both;
+  }
+}
+
+@keyframes lift {
+  from {
+    transform: translateY(18px);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.05);
+  }
+}
+@keyframes sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-60%);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(60%);
+  }
+}

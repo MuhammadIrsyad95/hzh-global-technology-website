@@ -1,0 +1,24 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+*.log
+
+# Original high-resolution source files stay local; optimised copies live in public/
+# Remove this line if you want the originals version-controlled.
+Images/*
+!Images/hero.jpeg
+
+# Never commit business registration or tax documents
+*.pdf
+
+# Private local notes and credentials
+*.local.md
+*.pem
+*.key
+*.pfx
+.claude/

@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* Palette sampled from the supplied logo (#00224c) plus neutrals only. */
+@theme {
+  --color-navy-950: #000d20;
+  --color-navy-900: #001636;
+  --color-navy-800: #00224c;
+  --color-navy-500: #3f5f85;
+  --color-navy-300: #a3b5cd;
+  --color-navy-100: #e3e9f1;
+  --color-mist: #f3f4f6;
+  --color-line: #e2e5ea;
+  --color-muted: #55606f;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+  body {
+    @apply bg-white text-navy-900 antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-navy-500);
+    outline-offset: 3px;
+  }
+  .on-navy :focus-visible {
+    outline-color: #fff;
+  }
+  ::selection {
+    background: var(--color-navy-800);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+  .kicker {
+    @apply text-xs font-bold uppercase tracking-[0.22em];
+  }
+  .h2 {
+    @apply text-4xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-5xl lg:text-6xl;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-7 py-3 text-sm font-semibold transition-colors duration-200;
+  }
+  .btn svg {
+    @apply transition-transform duration-200;
+  }
+  .btn:hover svg {
+    transform: translateX(3px);
+  }
+  .btn-primary {
+    @apply bg-navy-800 text-white hover:bg-navy-950;
+  }
+  .btn-light {
+    @apply bg-white text-navy-900 hover:bg-navy-100;
+  }
+  .btn-ghost {
+    @apply border border-white/40 text-white hover:border-white hover:bg-white/10;
+  }
+  /* Rounded frame echoing the double outline of the logo. */
+  .frame {
+    @apply rounded-2xl lg:rounded-[2rem];
+  }
+}
+
+/* Motion is transform-only, so content is always visible and paints immediately. */
+@media (prefers-reduced-motion: no-preference) {
+  .settle {
+    animation: settle 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes settle {
+    from {
+      transform: scale(1.06);
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(22px);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+    @keyframes drift {
+      from {
+        transform: scale(1.1);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
